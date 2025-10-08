@@ -61,9 +61,9 @@ $database['main'] = array(
     'driver'	=> 'mysql',
     'hostname'	=> 'sql12.freesqldatabase.com',
     'port'		=> '3306',
-    'username'	=> 'sql12801817',
-    'password'	=> 'NaWldUeClL',
-    'database'	=> 'sql12801817',
+    'username'	=> 'sql12801856',
+    'password'	=> '4ct6q6uDyL',
+    'database'	=> 'sql12801856',
     'charset'	=> 'utf8mb4',
     'dbprefix'	=> '',
     // Optional for SQLite
