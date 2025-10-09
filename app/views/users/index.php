@@ -44,33 +44,44 @@
       </form>
 
       <!-- Table -->
-      <div class="overflow-x-auto bg-white rounded shadow">
-        <table class="w-full text-center border-collapse">
-          <thead>
-            <tr class="bg-green-100 text-green-700">
-              <th class="py-3 px-4">ID</th>
-              <th class="py-3 px-4">Lastname</th>
-              <th class="py-3 px-4">Firstname</th>
-              <th class="py-3 px-4">Email</th>
-              <th class="py-3 px-4">Action</th>
+    <div class="overflow-x-auto rounded-lg">
+      <table class="w-full text-center border border-black">
+        <thead>
+          <tr class="bg-green-100 text-green-700 text-black text-lg border border-black">
+            <th class="py-3 px-4 border border-black">ID</th>
+            <th class="py-3 px-4 border border-black">Lastname</th>
+            <th class="py-3 px-4 border border-black">Firstname</th>
+            <th class="py-3 px-4 border border-black">Email</th>
+            <?php if ($current_role === 'admin'): ?>
+            <th class="py-3 px-4 border border-black">Action</th>
+            <?php endif; ?>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach(html_escape($users) as $user): ?>
+            <tr class="hover:bg-green-100 text-green-700 transition duration-200 border border-black">
+              <td class="py-3 px-4 font-semibold text-pink-800 border border-black"><?=($user['id']);?></td>
+              <td class="py-3 px-4 text-gray-700 border border-black"><?=($user['last_name']);?></td>
+              <td class="py-3 px-4 text-gray-700 border border-black"><?=($user['first_name']);?></td>
+              <td class="py-3 px-4 border border-black">
+                <span class="bg-p ink-100 text-pink-700 text-sm font-medium px-3 py-1 rounded-full">
+                  <?=($user['email']);?>
+                </span>
+              </td>
+              <?php if ($current_role === 'admin'): ?>
+              <td class="py-3 px-4 border border-black">
+                <a href="<?=site_url('users/update/'.$user['id']);?>" class="bg-green-100 text-green-700 hover:text-pink-800 font-bold mr-2">Update</a>
+                |
+                <a href="<?=site_url('users/delete/'.$user['id']);?>" onclick="return confirm('Are you sure you want to delete this record?');" class="text-red-500 hover:text-red-700 font-bold ml-2">Delete</a>
+              </td>
+              <?php endif; ?>
             </tr>
-          </thead>
-          <tbody>
-            <?php foreach(html_escape($users) as $user): ?>
-              <tr class="hover:bg-green-50">
-                <td class="py-2 px-4"><?=($user['id']);?></td>
-                <td class="py-2 px-4"><?=($user['last_name']);?></td>
-                <td class="py-2 px-4"><?=($user['first_name']);?></td>
-                <td class="py-2 px-4"><?=($user['email']);?></td>
-                <td class="py-2 px-4">
-                  <a href ="<?=site_url('users/update/'.$user['id']);?>" class="text-green-700 hover:underline font-semibold">Update</a> |
-                  <a href ="<?=site_url('users/delete/'.$user['id']);?>" onclick="return confirm('Are you sure you want to delete this record?');" class="text-red-600 hover:underline font-semibold">Delete</a>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </div>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+
+      
 
       <!-- Pagination -->
       <div class="mt-6 flex justify-center">
